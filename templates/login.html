@@ -1,0 +1,267 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Stargaze Electro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(90deg, rgba(2, 10, 35, 0.10), rgba(2, 10, 35, 0.35)),
+                url("{% static 'image/login.png' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 35px 6vw;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(5, 18, 48, 0.94);
+            padding: 40px;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 195, 255, 0.65);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.55),
+                        0 0 25px rgba(0, 153, 255, 0.18);
+            color: #ffffff;
+            backdrop-filter: blur(12px);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand a {
+            color: #19d5ff;
+            font-size: 27px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: #c5d8f2;
+            font-size: 14px;
+            margin-top: 9px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 28px;
+            color: #ffffff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5d8f2;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #e8f6ff;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #d4e5f5;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+            background: #ffffff;
+            color: #14213d;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, 0.18);
+        }
+
+        .form-group input::placeholder {
+            color: #7d8ba1;
+        }
+
+        .errorlist {
+            color: #ffaaaa;
+            font-size: 13px;
+            padding-left: 18px;
+            margin: 7px 0;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #087bff, #00c8ef);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            box-shadow: 0 5px 18px rgba(0, 174, 255, 0.25);
+        }
+
+        .auth-button:hover {
+            background: linear-gradient(135deg, #0062d6, #00a9d6);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 174, 255, 0.4);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 27px;
+            color: #d1def0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .auth-footer a {
+            color: #19d5ff;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #c5d8f2;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-home:hover {
+            color: #19d5ff;
+        }
+
+        .message {
+            padding: 12px;
+            background: #d9fbe7;
+            color: #125b32;
+            border-left: 4px solid #16a765;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                padding: 25px 16px;
+                background-attachment: scroll;
+            }
+
+            .auth-container {
+                max-width: 460px;
+                padding: 32px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 27px 20px;
+            }
+
+            .brand a {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="brand">
+        <a href="{% url 'home' %}">STARGAZE ELECTRO</a>
+        <p>Your world of electronics</p>
+    </div>
+
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to continue shopping with us.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        {% if form.non_field_errors %}
+            {{ form.non_field_errors }}
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+
+        <button type="submit" class="auth-button">
+            SIGN IN
+        </button>
+    </form>
+
+    <div class="auth-footer">
+        Don't have an account?
+        <a href="{% url 'signup' %}">Create one</a>
+    </div>
+
+    <a href="{% url 'home' %}" class="back-home">
+        ← Back to shopping
+    </a>
+
+</div>
+
+</body>
+</html>

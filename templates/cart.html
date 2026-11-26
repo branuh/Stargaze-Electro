@@ -1,0 +1,521 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Shopping Cart | Stargaze Electro</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Stargaze Electro shopping cart" name="description">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+
+    <style>
+        /* Stargaze Electro - Cart Page Theme */
+
+        :root {
+            --stargaze-navy: #101d35;
+            --stargaze-blue: #1769aa;
+            --stargaze-teal: #12a6a6;
+            --stargaze-ice: #edf5fb;
+            --stargaze-amber: #ffb547;
+            --stargaze-text: #24344d;
+        }
+
+        body {
+            background: #f6f9fc;
+            color: var(--stargaze-text);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Top information bar */
+        .container-fluid.border-bottom {
+            background: #ffffff;
+            border-color: #dce6ef !important;
+        }
+
+        /* Brand and search section */
+        .container-fluid.px-5.py-4 {
+            background: var(--stargaze-ice);
+        }
+
+        .navbar-brand h1 {
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .text-primary {
+            color: var(--stargaze-blue) !important;
+        }
+
+        .text-secondary {
+            color: var(--stargaze-teal) !important;
+        }
+
+        /* Main navigation */
+        .nav-bar,
+        .nav-bar .bg-primary,
+        .nav-bar nav {
+            background: var(--stargaze-navy) !important;
+        }
+
+        .nav-bar .nav-link {
+            color: #eaf3ff !important;
+            font-weight: 600;
+            padding: 20px 16px !important;
+            transition: .25s ease;
+        }
+
+        .nav-bar .nav-link:hover,
+        .nav-bar .nav-link.active {
+            color: var(--stargaze-amber) !important;
+        }
+
+        .navbar-toggler {
+            color: white !important;
+            border-color: rgba(255,255,255,.3) !important;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--stargaze-blue) !important;
+            border-color: var(--stargaze-blue) !important;
+            color: white !important;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--stargaze-teal) !important;
+            border-color: var(--stargaze-teal) !important;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--stargaze-teal) !important;
+            border-color: var(--stargaze-teal) !important;
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .btn-outline-secondary {
+            color: var(--stargaze-navy) !important;
+            border-color: #b9c9d9 !important;
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--stargaze-navy) !important;
+            color: white !important;
+        }
+
+        /* Page heading */
+        .page-header {
+            background: linear-gradient(115deg, #101d35, #1769aa) !important;
+        }
+
+        .page-header h1 {
+            font-weight: 800;
+        }
+
+        .breadcrumb-item a {
+            color: #bfe9f2 !important;
+            text-decoration: none;
+        }
+
+        /* Cart section */
+        .container-fluid.py-5 {
+            background: #f6f9fc;
+        }
+
+        .table-responsive {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 8px 30px rgba(16, 29, 53, .06);
+        }
+
+        .table {
+            margin-bottom: 0;
+            color: var(--stargaze-text);
+        }
+
+        .table thead th {
+            background: var(--stargaze-navy);
+            color: white;
+            padding: 18px 14px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .table thead th:first-child {
+            border-radius: 9px 0 0 9px;
+        }
+
+        .table thead th:last-child {
+            border-radius: 0 9px 9px 0;
+        }
+
+        .table tbody td,
+        .table tbody th {
+            padding: 18px 14px;
+            border-bottom: 1px solid #e8eef4;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #f1f7fc;
+        }
+
+        .table img {
+            background: var(--stargaze-ice);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .table p {
+            color: var(--stargaze-text);
+        }
+
+        .table .form-control {
+            border: 1px solid #d7e2ed;
+            border-radius: 8px;
+            color: var(--stargaze-navy);
+            font-weight: 600;
+        }
+
+        .table .form-control:focus {
+            border-color: var(--stargaze-blue);
+            box-shadow: 0 0 0 3px rgba(23, 105, 170, .12);
+        }
+
+        /* Cart total panel */
+        .bg-light.rounded {
+            background: white !important;
+            border: 1px solid #e2ebf3;
+            border-radius: 16px !important;
+            box-shadow: 0 8px 30px rgba(16, 29, 53, .07);
+            overflow: hidden;
+        }
+
+        .bg-light.rounded h2 {
+            color: var(--stargaze-navy);
+            font-weight: 800;
+        }
+
+        .bg-light.rounded h5 {
+            color: var(--stargaze-text);
+            font-weight: 600;
+        }
+
+        .bg-light.rounded .border-top {
+            border-color: #dce6ef !important;
+            background: var(--stargaze-ice);
+        }
+
+        .bg-light.rounded .border-top p {
+            color: var(--stargaze-blue);
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        /* Empty cart */
+        .text-center.py-5 {
+            background: white;
+            border: 1px solid #e2ebf3;
+            border-radius: 18px;
+            padding: 65px 20px !important;
+            box-shadow: 0 8px 30px rgba(16, 29, 53, .05);
+        }
+
+        .text-center.py-5 h2 {
+            color: var(--stargaze-navy);
+            font-weight: 800;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--stargaze-navy) !important;
+        }
+
+        .footer h4 {
+            color: #45c4cf !important;
+            font-weight: 700;
+        }
+
+        .footer p,
+        .footer a {
+            color: #d4dfed !important;
+        }
+
+        .footer a:hover {
+            color: var(--stargaze-amber) !important;
+        }
+
+        .copyright {
+            background: #091426 !important;
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 767px) {
+            .table-responsive {
+                padding: 8px;
+            }
+
+            .table thead th,
+            .table tbody td,
+            .table tbody th {
+                padding: 12px 10px;
+            }
+
+            .nav-bar .nav-link {
+                padding: 12px !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <span class="sr-only">Loading...</span>
+    </div>
+</div>
+
+<!-- Topbar -->
+<div class="container-fluid px-5 d-none border-bottom d-lg-block">
+    <div class="row gx-0 align-items-center">
+        <div class="col-lg-4 text-center text-lg-start mb-lg-0">
+            <div class="d-inline-flex align-items-center" style="height: 45px;">
+                <a href="{% url 'home' %}" class="text-muted me-2">Home</a><small>/</small>
+                <a href="{% url 'shop' %}" class="text-muted mx-2">Shop</a><small>/</small>
+                <a href="{% url 'cart_detail' %}" class="text-muted ms-2">Cart</a>
+            </div>
+        </div>
+        <div class="col-lg-4 text-center d-flex align-items-center justify-content-center">
+            <small class="text-dark">Stargaze Electro</small>
+        </div>
+        <div class="col-lg-4 text-center text-lg-end">
+            <div class="d-inline-flex align-items-center" style="height: 45px;">
+                {% if user.is_authenticated %}
+                <span class="text-muted me-3"><i class="fa fa-user me-1"></i>{{ user.username }}</span>
+                <a href="{% url 'logout' %}" class="text-muted">Log Out</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="text-muted me-3">Login</a>
+                <a href="{% url 'signup' %}" class="text-muted">Create Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Brand and search row -->
+<div class="container-fluid px-5 py-4 d-none d-lg-block">
+    <div class="row gx-0 align-items-center text-center">
+        <div class="col-md-4 col-lg-3 text-center text-lg-start">
+            <a href="{% url 'home' %}" class="navbar-brand p-0 text-decoration-none">
+                <h1 class="display-5 text-primary m-0"><i class="fas fa-shopping-bag text-secondary me-2"></i>Stargaze Electro</h1>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-6 text-center">
+            <form action="{% url 'shop' %}" method="get" class="position-relative ps-4">
+                <div class="d-flex border rounded-pill">
+                    <input class="form-control border-0 rounded-pill w-100 py-3" type="search" name="q" placeholder="Search electronics...">
+                    <button type="submit" class="btn btn-primary rounded-pill py-3 px-5" style="border:0;"><i class="fas fa-search"></i></button>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-4 col-lg-3 text-center text-lg-end">
+            <a href="{% url 'cart_detail' %}" class="text-primary d-inline-flex align-items-center text-decoration-none">
+                <span class="rounded-circle btn-md-square border d-flex align-items-center justify-content-center"><i class="fas fa-shopping-cart"></i></span>
+                <span class="text-dark ms-2">Cart ({{ cart_count|default:0 }})</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="container-fluid nav-bar p-0">
+    <div class="row gx-0 bg-primary px-5 align-items-center">
+        <div class="col-12">
+            <nav class="navbar navbar-expand-lg navbar-light bg-primary">
+                <a href="{% url 'home' %}" class="navbar-brand d-block d-lg-none">
+                    <h1 class="display-5 text-secondary m-0"><i class="fas fa-shopping-bag text-white me-2"></i>Stargaze</h1>
+                </a>
+                <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars fa-1x"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto py-0">
+                        <a href="{% url 'home' %}" class="nav-item nav-link">Home</a>
+                        <a href="{% url 'shop' %}" class="nav-item nav-link">Shop</a>
+                        <a href="{% url 'cart_detail' %}" class="nav-item nav-link active">Cart</a>
+                        <a href="{% url 'checkout' %}" class="nav-item nav-link">Checkout</a>
+                    </div>
+                    <a href="{% url 'cart_detail' %}" class="btn btn-secondary rounded-pill py-2 px-4 ms-lg-3">
+                        <i class="fas fa-shopping-cart me-2"></i>My Cart
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Page header -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Shopping Cart</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'shop' %}">Shop</a></li>
+        <li class="breadcrumb-item active text-white">Cart</li>
+    </ol>
+</div>
+
+<!-- Cart -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        {% if cart_items %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Subtotal</th>
+                    <th scope="col">Remove</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            {% if item.image %}
+                            <img src="{{ item.image.url }}" class="img-fluid rounded me-3" alt="{{ item.name }}" style="width: 75px; height: 75px; object-fit: contain;">
+                            {% endif %}
+                            <div>
+                                <p class="mb-0 fw-semibold">{{ item.name }}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td><p class="mb-0">{{ item.price|floatformat:2 }}</p></td>
+                    <td>
+                        <form method="post" action="{% url 'cart_update' item.id %}" class="d-flex align-items-center gap-2">
+                            {% csrf_token %}
+                            <input type="number" name="quantity" value="{{ item.quantity }}" min="0" max="{{ item.stock }}" class="form-control text-center" style="width: 85px;" aria-label="Quantity for {{ item.name }}">
+                            <button type="submit" class="btn btn-sm btn-outline-primary" title="Update quantity">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </form>
+                    </td>
+                    <td><p class="mb-0 fw-semibold">{{ item.total_price|floatformat:2 }}</p></td>
+                    <td>
+                        <form method="post" action="{% url 'cart_remove' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-md rounded-circle bg-light border" aria-label="Remove {{ item.name }}">
+                                <i class="fa fa-times text-danger"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-4 justify-content-end mt-4">
+            <div class="col-sm-8 col-md-7 col-lg-6 col-xl-4">
+                <div class="bg-light rounded">
+                    <div class="p-4">
+                        <h2 class="h3 mb-4">Cart Total</h2>
+                        <div class="d-flex justify-content-between mb-3">
+                            <h5 class="mb-0">Subtotal:</h5>
+                            <p class="mb-0">{{ total|floatformat:2 }}</p>
+                        </div>
+                        <p class="mb-0 text-muted">Delivery details and any applicable charges will be confirmed during checkout.</p>
+                    </div>
+                    <div class="py-4 border-top d-flex justify-content-between">
+                        <h5 class="mb-0 ps-4">Total</h5>
+                        <p class="mb-0 pe-4 fw-bold">{{ total|floatformat:2 }}</p>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <a href="{% url 'checkout' %}" class="btn btn-primary rounded-pill px-4 py-3 text-uppercase w-100">
+                            Proceed to Checkout
+                        </a>
+                        <a href="{% url 'shop' %}" class="btn btn-outline-secondary rounded-pill px-4 py-3 mt-3 w-100">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-4x text-primary mb-4"></i>
+            <h2 class="mb-3">Your cart is empty</h2>
+            <p class="text-muted mb-4">You haven't added any products to your cart yet.</p>
+            <a href="{% url 'shop' %}" class="btn btn-primary rounded-pill px-5 py-3">Explore Products</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="container-fluid footer py-5">
+    <div class="container py-4">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <h4 class="text-primary mb-4">Stargaze Electro</h4>
+                <p class="text-white mb-2">Your destination for quality electronics and technology.</p>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <h4 class="text-primary mb-4">Customer Service</h4>
+                <a href="{% url 'shop' %}" class="d-block mb-2"><i class="fas fa-angle-right me-2"></i>Shop</a>
+                <a href="{% url 'cart_detail' %}" class="d-block mb-2"><i class="fas fa-angle-right me-2"></i>Shopping Cart</a>
+                <a href="{% url 'checkout' %}" class="d-block mb-2"><i class="fas fa-angle-right me-2"></i>Checkout</a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <h4 class="text-primary mb-4">My Account</h4>
+                {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="d-block mb-2"><i class="fas fa-angle-right me-2"></i>Log Out</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="d-block mb-2"><i class="fas fa-angle-right me-2"></i>Login</a>
+                <a href="{% url 'signup' %}" class="d-block mb-2"><i class="fas fa-angle-right me-2"></i>Create Account</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid copyright py-4">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-md-0">
+                <span class="text-white">© Stargaze Electro. All rights reserved.</span>
+            </div>
+            <div class="col-md-6 text-center text-md-end text-white">
+                Designed By <a class="border-bottom text-white" href="https://htmlcodex.com">HTML Codex</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+<script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
